@@ -24,6 +24,30 @@
           "value": "本猜想问，满足线性微分方程的级数能否仅凭全局有界这一算术条件，获得某个有限变量数下的有理函数对角线表示。这种表示把微分方程与系数的算术性质联系起来，可涵盖代数级数与超越级数。"
         }
       },
+      "review": {
+        "boundary_cases": "The scaling condition starts at index one, convergence uses the open disk, and extraction includes the constant coefficient. The rational function may use one variable. The hypotheses include zero and rational constants.",
+        "correspondence": {
+          "conclusion": "Some positive finite number of variables and an origin-regular rational function over ℚ give the series as the full diagonal of its formal expansion.",
+          "correspondence": "The frozen Lean target expresses the stated implication through finite differential order, positive-index scaling, complex Summable, a unit denominator, and equality of every diagonal coefficient.",
+          "definitions": "Pages 4 and 8 supply Definition 1.2 for D-finiteness, Definitions 1.4–1.5 for global boundedness, and Definition 3.1 for the full diagonal.",
+          "hypotheses": "A rational formal series satisfies a nonzero homogeneous differential equation with polynomial coefficients, admits one integer scaling of every positive-index coefficient, and converges on a complex disk of positive radius.",
+          "reviewer": "site-review-KTgw_qQqV10zruSZABICQ1HoGyWvW9lRY4vSqHHDaGo",
+          "scope": "The universal conjecture is Christol’s. Furstenberg’s algebraic case and Matveeva’s result for recurrence (2.1) give the diagonal conclusion in their respective classes. Proposition 3.3 gives global boundedness of rational diagonals.",
+          "source_statement": "Matveeva, arXiv:2511.02121v1, Section 3, page 9, Conjecture 3.5 states that every D-finite globally bounded function is the diagonal of a rational function."
+        },
+        "dependencies": "The target uses formal differential operators, rational and multivariate formal power series, complex summability, and the unit criterion for the origin expansion. The bibliography and special cases supply source context for the conjecture.",
+        "domains": "The input and polynomial coefficients are rational. Orders, arities minus one, and coefficient indices are natural numbers. The scaling parameter is an integer, the radius is real, and convergence is over complex values.",
+        "evidence": {
+          "audit_sha256": "bdebd16ebc86be86766804dacb4f0e22109e7cd86509853f0cdbc145a0041f9d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b49c7e1170f17a449b10259ab6f1c549f8e7a11f5dfa74c751ef3997e950708d"
+        },
+        "nonvacuity": "For the constant series one half the first formal derivative vanishes, all positive-index coefficients are zero, and the complex series has finite support.",
+        "preparer": "site-publication-62b4e9fc60c28ce81f8a939d96fb386e99f993a6",
+        "reviewer": "site-review-KTgw_qQqV10zruSZABICQ1HoGyWvW9lRY4vSqHHDaGo",
+        "source_sha256": "b7832ffb43fd24df9722c6d1f8a8f66f09074409ea9d9d68563dc239c8dc65f7",
+        "target_digest": "7256d8b80de5b523f8430ea217741d1fa1803f7284a1c30f537943710181a45e"
+      },
       "source": {
         "authors": [
           "Gilles Christol"
@@ -34,7 +58,7 @@
         "revision": "62b4e9fc60c28ce81f8a939d96fb386e99f993a6",
         "sha256": "b7832ffb43fd24df9722c6d1f8a8f66f09074409ea9d9d68563dc239c8dc65f7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7256d8b80de5b523f8430ea217741d1fa1803f7284a1c30f537943710181a45e"
     }
   }
