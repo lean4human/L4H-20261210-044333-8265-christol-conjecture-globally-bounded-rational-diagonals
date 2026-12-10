@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-044333-8265-christol-conjecture-globally-bounded-rational-diagonals",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $f(x)=\\sum_{n\\ge 0}a_n x^n\\in\\mathbb{Q}[[x]]$ be D-finite and globally bounded. Must there exist an integer $k\\ge 1$ and a rational function $R(x_1,\\ldots,x_k)$ over $\\mathbb{Q}$, with a denominator nonzero at the origin, such that $f(t)=\\operatorname{Diag}(R)(t)$?\n\nKnown cases. By Furstenberg’s theorem (Proposition 3.2 in Matveeva), algebraic series in $\\mathbb{Q}[[x]]$ admit a bivariate rational diagonal representation. Matveeva’s Theorem 3.4 treats the Motzkin-type recurrence\n$$\n(n+2)m_n=(2n+1)m_{n-1}+(3n-3)m_{n-2}\\qquad(n\\ge 2),\n$$\nwith arbitrary $m_0,m_1\\in\\mathbb{Q}$. In this family, the generating series $M(x)=\\sum_{n\\ge 0}m_n x^n$ is globally bounded if and only if $m_0=m_1$. In that case it is algebraic and admits a bivariate rational diagonal representation.",
+          "title": "Christol’s conjecture on globally bounded D-finite series and rational diagonals",
+          "value": "The conjecture asks whether the arithmetic condition of global boundedness, together with a linear differential equation, suffices for a rational diagonal representation in some finite number of variables. Such representations connect differential equations and coefficient arithmetic and include both algebraic and transcendental series."
+        },
+        "zh": {
+          "statement": "设 $f(x)=\\sum_{n\\ge 0}a_n x^n\\in\\mathbb{Q}[[x]]$ 是 D-有限且全局有界的。是否必存在整数 $k\\ge 1$ 和一个有理函数 $R(x_1,\\ldots,x_k)$，其系数在 $\\mathbb{Q}$ 中，且在原点分母非零，使得 $f(t)=\\operatorname{Diag}(R)(t)$？\n\n已知特例。 由 Furstenberg 定理（Matveeva 论文中的命题 3.2），$\\mathbb{Q}[[x]]$ 中的代数级数可表示为二元有理函数的对角线。Matveeva 的定理 3.4 处理 Motzkin 型递推\n$$\n(n+2)m_n=(2n+1)m_{n-1}+(3n-3)m_{n-2}\\qquad(n\\ge 2),\n$$\n其中 $m_0,m_1\\in\\mathbb{Q}$ 任取。在这一族中，生成级数 $M(x)=\\sum_{n\\ge 0}m_n x^n$ 全局有界当且仅当 $m_0=m_1$。此时它是代数级数，可表示为二元有理函数的对角线。",
+          "title": "Christol 猜想（全局有界的 D-有限级数与有理函数对角线）",
+          "value": "本猜想问，满足线性微分方程的级数能否仅凭全局有界这一算术条件，获得某个有限变量数下的有理函数对角线表示。这种表示把微分方程与系数的算术性质联系起来，可涵盖代数级数与超越级数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gilles Christol"
+        ],
+        "locator": "Christol (1990), Conjecture 4, p. 55. Restated in Matveeva, arXiv:2511.02121v1, §3, p. 9, Conjecture 3.5. Definitions 1.2 and 1.4–1.5, p. 4, and Definition 3.1, p. 8.",
+        "path": "README.md",
+        "prior_credit": "Christol proposed the general implication in 1990. Furstenberg’s theorem (Matveeva, Proposition 3.2) gives a bivariate rational diagonal for every algebraic series over the rationals. For the Motzkin-type family (2.1), Matveeva’s Theorems 2.3 and 3.4 and Corollary 2.5 link global boundedness, equality of the initial values, and algebraicity, giving the diagonal conclusion in that family. Proposition 3.3 establishes global boundedness of rational diagonals.",
+        "revision": "62b4e9fc60c28ce81f8a939d96fb386e99f993a6",
+        "sha256": "b7832ffb43fd24df9722c6d1f8a8f66f09074409ea9d9d68563dc239c8dc65f7"
+      },
+      "state": "preparing",
+      "target_digest": "7256d8b80de5b523f8430ea217741d1fa1803f7284a1c30f537943710181a45e"
+    }
+  }
 }
