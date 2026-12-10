@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifier includes zero, rational constants, and the one-variable diagonal case. It also covers globally bounded D-finite series that are transcendental.",
+      "clause": "christol-implication",
+      "conclusion": "The final predicate asserts equality to a rational diagonal. Its position as the consequent agrees with Matveeva’s Conjecture 3.5 on page 9.",
+      "definitions": "The three predicates name Matveeva’s D-finiteness, global boundedness, and the full diagonal of an origin-regular rational function, respectively.",
+      "dependencies": "Definitions 1.2, 1.4 and 1.5 on page 4 and Definition 3.1 on page 8 fix the meaning of all three predicates used in Conjecture 3.5.",
+      "hypotheses": "Both antecedents are imposed on the same series f. The two curried arrows express implication from the conjunction of those antecedents.",
+      "nonvacuity": "A rational constant such as one half has vanishing first derivative, degree-zero support, and positive complex radius, so it satisfies both antecedents.",
+      "quantifiers": "The proposition ranges over every rational formal power series f. The rational diagonal witnesses occur inside the conclusion for each such f.",
+      "scope_and_credit": "Matveeva attributes this general implication to Christol (1990), Conjecture 4 on page 55. Her Theorem 3.4 supplies the Motzkin-type case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero has the single term p₀ f. As the rational formal power series ring is a domain and p₀ is nonzero, this case is possible for f = 0.",
+      "clause": "differential-equation",
+      "conclusion": "The sum equals the zero formal power series, giving the homogeneous polynomial differential equation of Definition 1.2 on page 4.",
+      "definitions": "Polynomials are mapped into the rational formal power series ring. Iterating the formal derivative j times gives the j-th derivative and the zero-fold iteration gives f.",
+      "dependencies": "The formal derivative and the polynomial embedding suffice for Definition 1.2. Convergence of the series is handled by a separate hypothesis.",
+      "hypotheses": "The top polynomial p (Fin.last order) is nonzero. Every nonzero polynomial-coefficient operator can be indexed by its highest nonzero order.",
+      "nonvacuity": "The nonzero constant series f = 1 satisfies the first-derivative equation with p₀ = 0 and p₁ = 1.",
+      "quantifiers": "The order and coefficient polynomials may depend on f. Fin (order + 1) gives every index from zero through the chosen order, inclusive.",
+      "scope_and_credit": "This is the rational-coefficient formal-series convention of Matveeva’s Definition 1.2, used in the conjecture she attributes to Christol.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition begins at n = 1. The series after constant subtraction has constant coefficient zero, so a₀ is allowed to be any rational number.",
+      "clause": "single-integer-scaling",
+      "conclusion": "This expresses almost integrality, the first conjunct of global boundedness in Definition 1.5 on page 4.",
+      "definitions": "At each positive index n the coefficient of f(Cx) minus f(0) is Cⁿaₙ. An equality to the rational cast of an integer expresses integral membership.",
+      "dependencies": "Definition 1.4 supplies both equivalent descriptions. The separate convergence clause completes Definition 1.5.",
+      "hypotheses": "C is a nonzero signed integer, as in Definition 1.4. The coefficients of the input are rational, so both sides are compared in ℚ.",
+      "nonvacuity": "For the constant series f = 1/2 one can use C = 1. Each positive-index coefficient is zero, giving integer witness zero at each index.",
+      "quantifiers": "One nonzero integer C is chosen before quantifying over all natural indices n ≥ 1. The integer represented by a may depend on n.",
+      "scope_and_credit": "Matveeva defines almost integrality in Definition 1.4 on page 4 and uses it to specify the scope of the Christol conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum begins at n = 0 and includes z = 0 among the points in the disk. No assertion is made on the boundary |z| = ρ.",
+      "clause": "positive-complex-radius",
+      "conclusion": "Convergence on an open disk about zero expresses the nonzero complex radius required by Definition 1.5 on page 4.",
+      "definitions": "Summable is applied to the natural-index sequence of terms aₙzⁿ after casting the rational coefficient aₙ into the complex field.",
+      "dependencies": "The complex summability predicate expresses the analytic part of Definition 1.5. The independent scaling condition comes from Definition 1.4.",
+      "hypotheses": "The positive radius and strict norm bound give an open complex disk. Almost integrality is the companion conjunct of global boundedness.",
+      "nonvacuity": "A constant series gives a complex sum with finite support for every z and thus satisfies the condition with radius one.",
+      "quantifiers": "A single positive real radius is chosen for the series. Summability then holds at every complex z whose norm is strictly smaller than that radius.",
+      "scope_and_credit": "Matveeva’s Definition 1.5 includes positive convergence radius in addition to almost integrality. Both apply in her restatement of Christol.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The arity may be one, a nonzero constant Q is allowed, and P may be zero. A fraction with a regular presentation can use that presentation.",
+      "clause": "rational-expansion",
+      "conclusion": "Multiplication by the unit image of Q is invertible in the formal power series ring, so QA = P identifies the unique expansion of P/Q.",
+      "definitions": "Evaluating Q at the origin gives the constant term of its formal image. Over ℚ that term is a unit exactly when it is nonzero.",
+      "dependencies": "Definition 3.1 takes a multivariate expansion over ℚ as its input. The formal power series unit criterion makes that input precise for a rational function.",
+      "hypotheses": "The denominator has nonzero constant term. This is the origin-regular setting in which the rational function gives the expansion used in Definition 3.1.",
+      "nonvacuity": "Taking one variable, P = 1 and Q = 1 − x gives the usual formal geometric expansion, so the origin-regularity constraint admits nonpolynomial examples.",
+      "quantifiers": "For each f the conclusion chooses a positive finite arity d + 1, a rational polynomial pair in those variables, and its formal expansion A.",
+      "scope_and_credit": "Origin expansion is the interpretation of the rational function in Matveeva’s Conjecture 3.5 via her Definition 3.1. Bivariate arity appears in the separately credited algebraic case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the equality matches both constant coefficients. In one variable the exponent vector has the single component n.",
+      "clause": "full-diagonal",
+      "conclusion": "Equality at all indices identifies f with the full univariate diagonal as a formal series, exactly as in Definition 3.1 on page 8.",
+      "definitions": "The constant function on Fin (d + 1) with value n becomes the exponent vector with all entries n. It picks c(n,…,n) from the expansion.",
+      "dependencies": "The extraction uses the finite exponent vector of the multivariate power series and coefficientwise equality of univariate formal series.",
+      "hypotheses": "The series A is the unique origin expansion of the chosen rational function by the preceding unit-denominator clause.",
+      "nonvacuity": "For the geometric expansion of 1/(1 − x), the coefficient at each index of the single-variable diagonal is one.",
+      "quantifiers": "After the arity and rational function are chosen for f, a single expansion A supplies the diagonal coefficient for every n ≥ 0.",
+      "scope_and_credit": "The full diagonal comes from Matveeva’s Definition 3.1. The claim that such a diagonal exists under the two antecedents is credited to Christol.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b49c7e1170f17a449b10259ab6f1c549f8e7a11f5dfa74c751ef3997e950708d",
+  "repository": "lean4human/L4H-20261210-044333-8265-christol-conjecture-globally-bounded-rational-diagonals",
+  "reviewer_operation": "site-review-KTgw_qQqV10zruSZABICQ1HoGyWvW9lRY4vSqHHDaGo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full question in Matveeva’s Conjecture 3.5 is captured by the universal implication, with the rational coefficient field, D-finiteness, both parts of global boundedness, and full diagonal equality accounted for by the six anchored clauses. The origin expansion and its finite positive arity specify the representation from Definition 3.1. Theorem 3.4 and Proposition 3.2 describe known cases in the manuscript background. The attribution to Christol follows the paragraph preceding Conjecture 3.5 and reference [Chr90].",
+  "source_digest": "b7832ffb43fd24df9722c6d1f8a8f66f09074409ea9d9d68563dc239c8dc65f7",
+  "target_id": "proposition"
+}
