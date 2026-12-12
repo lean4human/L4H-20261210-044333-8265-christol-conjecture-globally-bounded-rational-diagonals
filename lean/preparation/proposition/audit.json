@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The universal domain includes the zero series, nonintegral rational constants and series with infinitely many coefficients.",
+      "clause": "christol-implication",
+      "conclusion": "For every input satisfying both assumptions, the conclusion requires a positive finite arity and a suitable rational function whose diagonal equals the input.",
+      "definitions": "The three Lean predicates expand into the polynomial differential equation, the two conditions for global boundedness, and the full origin diagonal.",
+      "dependencies": "Matveeva’s definitions on pages four and eight determine the predicates used in her restatement on page nine.",
+      "hypotheses": "The two implications give the joint assumptions of D-finiteness and global boundedness for the same series.",
+      "nonvacuity": "The constant series one half satisfies the hypotheses by a first derivative equation, scaling factor one and convergence of its finite support.",
+      "quantifiers": "The universal quantifier ranges over all rational formal series. Any witnesses for a rational diagonal can depend on the input series.",
+      "scope_and_credit": "Matveeva expressly cites Gilles Christol’s 1990 Conjecture Four for this forward implication. Her Motzkin theorem proves a specified family case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An order zero equation is allowed. With a nonzero multiplier it forces the zero series, since rational formal series form an integral domain.",
+      "clause": "differential-equation",
+      "conclusion": "The finite sum vanishes as a formal series, expressing a homogeneous linear differential equation coefficient by coefficient.",
+      "definitions": "Iteration of the formal derivative exactly yields the indexed derivative, and the order zero term uses the original series.",
+      "dependencies": "Formal differentiation, polynomial inclusion, finite summation and the standard indexing of the last finite element are the operations involved.",
+      "hypotheses": "The last polynomial is nonzero, so the operator is nontrivial. Each polynomial acts through its natural inclusion into the rational formal series ring.",
+      "nonvacuity": "The zero series and every rational constant satisfy the first derivative equation with leading polynomial one.",
+      "quantifiers": "The existential order can be any natural number. A function on the finite index type provides one rational polynomial for each derivative from zero through that order.",
+      "scope_and_credit": "Matveeva’s Definition One point Two specifies D-finiteness over rational polynomials. Finiteness of order and nontriviality are part of the differential equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is excluded from scaling, and its coefficient may be any rational number. A negative witness is equivalent to its absolute value by integrality under sign changes.",
+      "clause": "single-integer-scaling",
+      "conclusion": "The scaled coefficient lies in the rational image of the integers at each positive index. Subtracting the constant term gives an integral formal series.",
+      "definitions": "Multiplication by the integer’s rational image to the index power gives the coefficient obtained by substituting the scaled variable into the series.",
+      "dependencies": "Matveeva’s Definition One point Four gives the equivalent substitution and coefficient formulations used in the frozen manuscript.",
+      "hypotheses": "Both the nonzero scaling factor and the positive lower bound on the index are explicit. The condition holds jointly with the convergence requirement.",
+      "nonvacuity": "The constant series one half satisfies the condition with scaling factor one and integer witness zero at every positive index.",
+      "quantifiers": "One nonzero integer is chosen before the universal positive index, and the integer witnessing each scaled coefficient may depend on the index.",
+      "scope_and_credit": "This is the almost integrality part of global boundedness in Matveeva’s definitions. The Motzkin initial-value criterion is a special-family theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full series includes the rational constant term after complex embedding. The point zero is covered and the boundary of the disk is outside the requirement.",
+      "clause": "positive-complex-radius",
+      "conclusion": "Disk convergence yields absolute summability at each interior point. At a larger positive real point inside the disk, convergence bounds the terms, so the smaller point admits a geometric bound. Summability implies convergence of the ordinary partial sums.",
+      "definitions": "The corrected term first extracts a rational coefficient and then embeds it in the complex numbers before multiplication by the complex variable power.",
+      "dependencies": "The rational embedding into the complex numbers, the complex norm and absolute convergence of a power series inside its disk supply the correspondence.",
+      "hypotheses": "The strict norm bound gives the interior of the complex disk. Positive-index integral scaling is separately required by the same predicate.",
+      "nonvacuity": "For a rational constant series the complex function being summed vanishes beyond index zero, so every positive radius works.",
+      "quantifiers": "One strictly positive real radius works for every complex point strictly inside the disk. The summation ranges over all natural coefficient indices.",
+      "scope_and_credit": "This is the analytic condition in Matveeva’s Definition One point Five. The replacement fixes the coefficient type required by the original CI diagnostic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One variable, a constant denominator, and a zero numerator are all allowed. The positive arity gives a finite index for each variable.",
+      "clause": "rational-expansion",
+      "conclusion": "Multiplying the expansion by the denominator recovers the numerator. Inverting the denominator both constructs the unique expansion and identifies it with the rational function.",
+      "definitions": "The constant coefficient of the denominator’s multivariate series equals its value at the origin. A nonzero rational constant coefficient makes the series a unit.",
+      "dependencies": "The unit criterion in the finite-variable rational formal power series ring is sufficient to justify existence and uniqueness of the expansion.",
+      "hypotheses": "The denominator must admit a representative with nonzero value at the origin, so its quotient with the numerator can be expanded formally there.",
+      "nonvacuity": "The polynomials with constant values one and two give the origin regular expansion with value one half.",
+      "quantifiers": "The existential natural parameter plus one sets a positive arity. The two rational polynomials and their formal quotient may depend on the input.",
+      "scope_and_credit": "This is the rational instance of Matveeva’s Definition Three point One. Positive finite arity in the general conjecture permits more than the two variables needed in the algebraic case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the multiexponent is zero, so the constant coefficients match. In one variable, extracting the full diagonal returns the series itself.",
+      "clause": "full-diagonal",
+      "conclusion": "Equality at every index identifies the entire univariate series with the full diagonal of the multivariate expansion.",
+      "definitions": "The finite-index function constant at the given coefficient index becomes the finitely supported multiexponent with that power in every variable.",
+      "dependencies": "Coefficient extensionality for formal series and the finite-variable exponent representation give the equivalence between the pointwise clause and the diagonal identity.",
+      "hypotheses": "The expansion has rational coefficients and comes from the origin regular rational function satisfying the previous clause.",
+      "nonvacuity": "Taking the one-variable expansion of the rational constant one half gives the required coefficient equalities for that example.",
+      "quantifiers": "The coefficient equality holds for every natural index of the input using the same expansion and arity chosen by the existential witnesses.",
+      "scope_and_credit": "Matveeva’s Definition Three point One uses equal powers in every variable. Her restatement of Christol’s conjecture asks for precisely this diagonal.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a8bf0b567f8e01e708b4fc3057d6ebc3ab33a191a1a47a21c26154406d4443ea",
+  "repository": "lean4human/L4H-20261210-044333-8265-christol-conjecture-globally-bounded-rational-diagonals",
+  "reviewer_operation": "site-review-JEqU1HxpCqKywyfAO3fg6ZPCIdY8NorW3FT1KskxAqc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the complete conjecture as explicitly restated and attributed to Christol in Matveeva’s fixed paper. They capture the universal rational series, the nonzero homogeneous differential operator, both parts of global boundedness, the unique origin expansion of an origin regular rational function in a positive finite arity, and equality of every full diagonal coefficient. Matveeva places the Motzkin case immediately before the statement and explicitly restricts that result to its recurrence. Furstenberg’s algebraic case and the global boundedness of rational diagonals are prior results recorded in the background.",
+  "source_digest": "fa978de8d21d26f77619ecd40c22997ecad8958481de6bbb9eb560e67b2d8bbc",
+  "target_id": "proposition"
+}

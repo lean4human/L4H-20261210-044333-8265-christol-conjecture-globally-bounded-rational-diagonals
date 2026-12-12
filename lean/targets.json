@@ -24,6 +24,30 @@
           "value": "本猜想问，满足线性微分方程的级数能否仅凭全局有界这一算术条件，获得某个有限变量数下的有理函数对角线表示。这种表示把微分方程与系数的算术性质联系起来，可涵盖代数级数与超越级数。"
         }
       },
+      "review": {
+        "boundary_cases": "The scaling starts at index one and permits any rational constant term. Convergence and the diagonal identity include index zero. The disk is open and the arity can equal one.",
+        "correspondence": {
+          "conclusion": "The series is the full diagonal of the origin expansion of a rational function over the rationals in a positive finite number of variables.",
+          "correspondence": "The target uses a natural differential order, one integer scaling witness, a positive real radius, a denominator with nonzero constant coefficient, and equality for every diagonal coefficient. The new convergence term extracts a rational coefficient and then embeds it in the complex numbers.",
+          "definitions": "Matveeva defines D-finiteness and global boundedness on page four for rational formal series and defines the full diagonal of a multivariate series on page eight.",
+          "hypotheses": "A rational formal series is annihilated by a nonzero homogeneous differential operator with rational polynomial coefficients. It admits a uniform nonzero integer scaling of positive-index coefficients and converges on a positive-radius complex disk.",
+          "reviewer": "site-review-JEqU1HxpCqKywyfAO3fg6ZPCIdY8NorW3FT1KskxAqc",
+          "scope": "The target covers Christol’s general implication. Furstenberg gives the algebraic case and Matveeva gives the case of the Motzkin recurrence. The theorem establishing global boundedness of rational diagonals runs in the converse direction.",
+          "source_statement": "Matveeva restates Christol’s Conjecture Four in Conjecture Three point Five on page nine. Every D-finite globally bounded function is the diagonal of a rational function."
+        },
+        "dependencies": "Formal differentiation, the rational embedding in the complex numbers, power series convergence and the unit criterion for an origin expansion give the mathematical correspondence. The literature results for special families supply context for the question.",
+        "domains": "Series, polynomial coefficients and rational function coefficients are rational. The differential order and coefficient indices are natural numbers, the scaling factor is an integer, the radius is real, and the convergence variable is complex.",
+        "evidence": {
+          "audit_sha256": "d618d758d7657bb4c3fa3bf9fd29b23570aafe57407619ad2fa5282334563896",
+          "owner_pull_request": 2,
+          "proposal_sha256": "a8bf0b567f8e01e708b4fc3057d6ebc3ab33a191a1a47a21c26154406d4443ea"
+        },
+        "nonvacuity": "The constant series with value one half has zero first formal derivative, zero positive-index coefficients, convergence everywhere, and a one-variable rational diagonal given by the same constant.",
+        "preparer": "site-publication-1a461c41cbfbabf7fd2aac934dc30d9986b98954",
+        "reviewer": "site-review-JEqU1HxpCqKywyfAO3fg6ZPCIdY8NorW3FT1KskxAqc",
+        "source_sha256": "fa978de8d21d26f77619ecd40c22997ecad8958481de6bbb9eb560e67b2d8bbc",
+        "target_digest": "f0415a09b3ffa95f5b65ad85d50ee851fcc8b893926676d01302259274df034e"
+      },
       "source": {
         "authors": [
           "Gilles Christol"
@@ -34,7 +58,7 @@
         "revision": "1a461c41cbfbabf7fd2aac934dc30d9986b98954",
         "sha256": "fa978de8d21d26f77619ecd40c22997ecad8958481de6bbb9eb560e67b2d8bbc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f0415a09b3ffa95f5b65ad85d50ee851fcc8b893926676d01302259274df034e"
     }
   }

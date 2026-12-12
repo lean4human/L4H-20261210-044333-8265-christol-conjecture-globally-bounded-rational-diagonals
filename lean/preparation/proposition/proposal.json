@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f(x)=\\sum_{n\\ge 0}a_n x^n\\in\\mathbb{Q}[[x]]$ be D-finite and globally bounded. Must there exist an integer $k\\ge 1$ and a rational function $R(x_1,\\ldots,x_k)$ over $\\mathbb{Q}$, with a denominator nonzero at the origin, such that $f(t)=\\operatorname{Diag}(R)(t)$?",
+      "id": "christol-implication",
+      "lean_fragment": "∀ f : PowerSeries ℚ, christolDFinite f → christolGloballyBounded f →\n    christolIsRationalDiagonal f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D-finite means that for some integer $r\\ge 0$ there are polynomials $p_0,\\ldots,p_r\\in\\mathbb{Q}[x]$ with $p_r\\ne 0$ such that\n$$\n\\sum_{j=0}^r p_j(x) f^{(j)}(x)=0\n$$\nas a formal power series, where $f^{(j)}$ is the $j$-th formal derivative and $f^{(0)}=f$.",
+      "id": "differential-equation",
+      "lean_fragment": "∃ order : ℕ, ∃ p : Fin (order + 1) → Polynomial ℚ,\n    p (Fin.last order) ≠ 0 ∧\n      (Finset.univ.sum fun i : Fin (order + 1) =>\n        (p i).toPowerSeries *\n          Nat.iterate (fun g : PowerSeries ℚ => PowerSeries.derivative g) (i : ℕ) f) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is one $C\\in\\mathbb{Z}\\setminus\\{0\\}$ such that for every $n\\ge 1$ we have $C^n a_n\\in\\mathbb{Z}$, equivalently $f(Cx)-f(0)\\in\\mathbb{Z}[[x]]$",
+      "id": "single-integer-scaling",
+      "lean_fragment": "∃ C : ℤ, C ≠ 0 ∧ ∀ n : ℕ, 1 ≤ n →\n    ∃ a : ℤ, (C : ℚ) ^ n * PowerSeries.coeff n f = (a : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the complex power series has positive radius of convergence. The second condition means that some real $\\rho>0$ makes $\\sum_{n\\ge 0}a_n z^n$ converge for every $z\\in\\mathbb{C}$ with $|z|<\\rho$.",
+      "id": "positive-complex-radius",
+      "lean_fragment": "∃ radius : ℝ, 0 < radius ∧ ∀ z : ℂ, ‖z‖ < radius →\n    Summable (fun n : ℕ => ((PowerSeries.coeff n f : ℚ) : ℂ) * z ^ n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the rational diagonal, write $R=P/Q$ with $P,Q\\in\\mathbb{Q}[x_1,\\ldots,x_k]$ and $Q(\\mathbf{0})\\ne 0$. Let $c_{n_1,\\ldots,n_k}$ be the coefficient of $x_1^{n_1}\\cdots x_k^{n_k}$ in the unique formal expansion of $R$ at the origin. Then",
+      "id": "rational-expansion",
+      "lean_fragment": "∃ d : ℕ, ∃ P Q : MvPolynomial (Fin (d + 1)) ℚ,\n    MvPowerSeries.constantCoeff Q.toMvPowerSeries ≠ 0 ∧\n      ∃ A : MvPowerSeries (Fin (d + 1)) ℚ,\n        Q.toMvPowerSeries * A = P.toMvPowerSeries ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{Diag}(R)(t)=\\sum_{n\\ge 0}c_{n,\\ldots,n}\\,t^n.\n$$\nThe number of variables $k$ may depend on $f$.",
+      "id": "full-diagonal",
+      "lean_fragment": "∀ n : ℕ, PowerSeries.coeff n f =\n            MvPowerSeries.coeff\n              (Finsupp.equivFunOnFinite.symm (fun _ : Fin (d + 1) => n)) A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1a461c41cbfbabf7fd2aac934dc30d9986b98954",
+  "reading": {
+    "en": {
+      "contribution": "The target spells out the differential equation, uniform integer scaling, convergence on a complex disk, and equality at every diagonal coefficient of an origin regular rational expansion.",
+      "credit": "Gilles Christol posed the conjecture in nineteen ninety. Anastasia Matveeva restated it and established the Motzkin recurrence case. The case of algebraic power series follows from Furstenberg’s theorem.",
+      "motivation": "Christol asks whether a homogeneous linear differential equation and global boundedness force a rational diagonal representation. The question connects the arithmetic of coefficients with multivariate rational generating functions.",
+      "statement": "Let $f(x)=\\sum_{n\\ge 0}a_n x^n\\in\\mathbb{Q}[[x]]$ be D-finite and globally bounded. Must there exist an integer $k\\ge 1$ and a rational function $R(x_1,\\ldots,x_k)$ over $\\mathbb{Q}$, with a denominator nonzero at the origin, such that $f(t)=\\operatorname{Diag}(R)(t)$?\n\nKnown cases. By Furstenberg’s theorem (Proposition 3.2 in Matveeva), algebraic series in $\\mathbb{Q}[[x]]$ admit a bivariate rational diagonal representation. Matveeva’s Theorem 3.4 treats the Motzkin-type recurrence\n$$\n(n+2)m_n=(2n+1)m_{n-1}+(3n-3)m_{n-2}\\qquad(n\\ge 2),\n$$\nwith arbitrary $m_0,m_1\\in\\mathbb{Q}$. In this family, the generating series $M(x)=\\sum_{n\\ge 0}m_n x^n$ is globally bounded if and only if $m_0=m_1$. In that case it is algebraic and admits a bivariate rational diagonal representation.",
+      "title": "Christol’s conjecture on globally bounded D-finite series and rational diagonals"
+    },
+    "zh": {
+      "contribution": "目标明确写出形式微分方程、统一整数缩放、复开圆盘内收敛，以及在原点正则的有理函数展开与给定级数的逐项全对角线系数相等。",
+      "credit": "Gilles Christol 于一九九零年提出原猜想。Anastasia Matveeva 在论文中重述猜想，并证明 Motzkin 型递推的特例。代数幂级数的情形遵循 Furstenberg 定理。",
+      "motivation": "Christol 问线性齐次微分方程和全局有界性是否足以保证有理函数的对角线表示。这一问题把系数的算术性质与多元有理生成函数联系起来。",
+      "statement": "设 $f(x)=\\sum_{n\\ge 0}a_n x^n\\in\\mathbb{Q}[[x]]$ 是 D-有限且全局有界的。是否必存在整数 $k\\ge 1$ 和一个有理函数 $R(x_1,\\ldots,x_k)$，其系数在 $\\mathbb{Q}$ 中，且在原点分母非零，使得 $f(t)=\\operatorname{Diag}(R)(t)$？\n\n已知特例。 由 Furstenberg 定理（Matveeva 论文中的命题 3.2），$\\mathbb{Q}[[x]]$ 中的代数级数可表示为二元有理函数的对角线。Matveeva 的定理 3.4 处理 Motzkin 型递推\n$$\n(n+2)m_n=(2n+1)m_{n-1}+(3n-3)m_{n-2}\\qquad(n\\ge 2),\n$$\n其中 $m_0,m_1\\in\\mathbb{Q}$ 任取。在这一族中，生成级数 $M(x)=\\sum_{n\\ge 0}m_n x^n$ 全局有界当且仅当 $m_0=m_1$。此时它是代数级数，可表示为二元有理函数的对角线。",
+      "title": "Christol 猜想（全局有界的 D-有限级数与有理函数对角线）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-044333-8265-christol-conjecture-globally-bounded-rational-diagonals",
+  "review_scope": {
+    "boundary_cases": "The scaling starts at index one and permits any rational constant term. Convergence and the diagonal identity include index zero. The disk is open and the arity can equal one.",
+    "correspondence": {
+      "conclusion": "The series is the full diagonal of the origin expansion of a rational function over the rationals in a positive finite number of variables.",
+      "correspondence": "The target uses a natural differential order, one integer scaling witness, a positive real radius, a denominator with nonzero constant coefficient, and equality for every diagonal coefficient. The new convergence term extracts a rational coefficient and then embeds it in the complex numbers.",
+      "definitions": "Matveeva defines D-finiteness and global boundedness on page four for rational formal series and defines the full diagonal of a multivariate series on page eight.",
+      "hypotheses": "A rational formal series is annihilated by a nonzero homogeneous differential operator with rational polynomial coefficients. It admits a uniform nonzero integer scaling of positive-index coefficients and converges on a positive-radius complex disk.",
+      "reviewer": "site-review-JEqU1HxpCqKywyfAO3fg6ZPCIdY8NorW3FT1KskxAqc",
+      "scope": "The target covers Christol’s general implication. Furstenberg gives the algebraic case and Matveeva gives the case of the Motzkin recurrence. The theorem establishing global boundedness of rational diagonals runs in the converse direction.",
+      "source_statement": "Matveeva restates Christol’s Conjecture Four in Conjecture Three point Five on page nine. Every D-finite globally bounded function is the diagonal of a rational function."
+    },
+    "dependencies": "Formal differentiation, the rational embedding in the complex numbers, power series convergence and the unit criterion for an origin expansion give the mathematical correspondence. The literature results for special families supply context for the question.",
+    "domains": "Series, polynomial coefficients and rational function coefficients are rational. The differential order and coefficient indices are natural numbers, the scaling factor is an integer, the radius is real, and the convergence variable is complex.",
+    "nonvacuity": "The constant series with value one half has zero first formal derivative, zero positive-index coefficients, convergence everywhere, and a one-variable rational diagonal given by the same constant.",
+    "preparer": "site-publication-1a461c41cbfbabf7fd2aac934dc30d9986b98954",
+    "reviewer": "site-review-JEqU1HxpCqKywyfAO3fg6ZPCIdY8NorW3FT1KskxAqc",
+    "source_sha256": "fa978de8d21d26f77619ecd40c22997ecad8958481de6bbb9eb560e67b2d8bbc",
+    "target_digest": "f0415a09b3ffa95f5b65ad85d50ee851fcc8b893926676d01302259274df034e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gilles Christol"
+    ],
+    "locator": "Christol (1990), Conjecture 4, p. 55. Restated in Matveeva, arXiv:2511.02121v1, §3, p. 9, Conjecture 3.5. Definitions 1.2 and 1.4–1.5, p. 4, and Definition 3.1, p. 8.",
+    "path": "README.md",
+    "prior_credit": "Christol proposed the general implication in 1990. Furstenberg’s theorem (Matveeva, Proposition 3.2) gives a bivariate rational diagonal for every algebraic series over the rationals. For the Motzkin-type family (2.1), Matveeva’s Theorems 2.3 and 3.4 and Corollary 2.5 link global boundedness, equality of the initial values, and algebraicity, giving the diagonal conclusion in that family. Proposition 3.3 establishes global boundedness of rational diagonals.",
+    "revision": "1a461c41cbfbabf7fd2aac934dc30d9986b98954",
+    "sha256": "fa978de8d21d26f77619ecd40c22997ecad8958481de6bbb9eb560e67b2d8bbc"
+  },
+  "source_digest": "fa978de8d21d26f77619ecd40c22997ecad8958481de6bbb9eb560e67b2d8bbc",
+  "sources": {
+    "README.md": {
+      "sha256": "fa978de8d21d26f77619ecd40c22997ecad8958481de6bbb9eb560e67b2d8bbc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Complex.Basic\nimport Mathlib.RingTheory.PowerSeries.Derivative\n\n/-- A nonzero polynomial-coefficient homogeneous differential operator annihilates `f`. -/\ndef christolDFinite (f : PowerSeries ℚ) : Prop :=\n  ∃ order : ℕ, ∃ p : Fin (order + 1) → Polynomial ℚ,\n    p (Fin.last order) ≠ 0 ∧\n      (Finset.univ.sum fun i : Fin (order + 1) =>\n        (p i).toPowerSeries *\n          Nat.iterate (fun g : PowerSeries ℚ => PowerSeries.derivative g) (i : ℕ) f) = 0\n\n/-- Integral scaling of the positive-index coefficients and a positive complex radius. -/\ndef christolGloballyBounded (f : PowerSeries ℚ) : Prop :=\n  (∃ C : ℤ, C ≠ 0 ∧ ∀ n : ℕ, 1 ≤ n →\n    ∃ a : ℤ, (C : ℚ) ^ n * PowerSeries.coeff n f = (a : ℚ)) ∧\n  (∃ radius : ℝ, 0 < radius ∧ ∀ z : ℂ, ‖z‖ < radius →\n    Summable (fun n : ℕ => ((PowerSeries.coeff n f : ℚ) : ℂ) * z ^ n))\n\n/-- The full diagonal of the expansion at the origin of a rational function over ℚ. -/\ndef christolIsRationalDiagonal (f : PowerSeries ℚ) : Prop :=\n  ∃ d : ℕ, ∃ P Q : MvPolynomial (Fin (d + 1)) ℚ,\n    MvPowerSeries.constantCoeff Q.toMvPowerSeries ≠ 0 ∧\n      ∃ A : MvPowerSeries (Fin (d + 1)) ℚ,\n        Q.toMvPowerSeries * A = P.toMvPowerSeries ∧\n          ∀ n : ℕ, PowerSeries.coeff n f =\n            MvPowerSeries.coeff\n              (Finsupp.equivFunOnFinite.symm (fun _ : Fin (d + 1) => n)) A\n\ndef wishpool_target_prop : Prop :=\n  ∀ f : PowerSeries ℚ, christolDFinite f → christolGloballyBounded f →\n    christolIsRationalDiagonal f\n",
+    "state": "preparing",
+    "target_digest": "f0415a09b3ffa95f5b65ad85d50ee851fcc8b893926676d01302259274df034e"
+  },
+  "target_id": "proposition"
+}
