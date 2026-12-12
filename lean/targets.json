@@ -31,11 +31,11 @@
         "locator": "Christol (1990), Conjecture 4, p. 55. Restated in Matveeva, arXiv:2511.02121v1, §3, p. 9, Conjecture 3.5. Definitions 1.2 and 1.4–1.5, p. 4, and Definition 3.1, p. 8.",
         "path": "README.md",
         "prior_credit": "Christol proposed the general implication in 1990. Furstenberg’s theorem (Matveeva, Proposition 3.2) gives a bivariate rational diagonal for every algebraic series over the rationals. For the Motzkin-type family (2.1), Matveeva’s Theorems 2.3 and 3.4 and Corollary 2.5 link global boundedness, equality of the initial values, and algebraicity, giving the diagonal conclusion in that family. Proposition 3.3 establishes global boundedness of rational diagonals.",
-        "revision": "62b4e9fc60c28ce81f8a939d96fb386e99f993a6",
-        "sha256": "b7832ffb43fd24df9722c6d1f8a8f66f09074409ea9d9d68563dc239c8dc65f7"
+        "revision": "1a461c41cbfbabf7fd2aac934dc30d9986b98954",
+        "sha256": "fa978de8d21d26f77619ecd40c22997ecad8958481de6bbb9eb560e67b2d8bbc"
       },
       "state": "preparing",
-      "target_digest": "7256d8b80de5b523f8430ea217741d1fa1803f7284a1c30f537943710181a45e"
+      "target_digest": "f0415a09b3ffa95f5b65ad85d50ee851fcc8b893926676d01302259274df034e"
     }
   }
 }
