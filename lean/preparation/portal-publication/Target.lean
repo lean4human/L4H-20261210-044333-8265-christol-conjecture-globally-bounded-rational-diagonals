@@ -15,7 +15,7 @@ def christolGloballyBounded (f : PowerSeries ℚ) : Prop :=
   (∃ C : ℤ, C ≠ 0 ∧ ∀ n : ℕ, 1 ≤ n →
     ∃ a : ℤ, (C : ℚ) ^ n * PowerSeries.coeff n f = (a : ℚ)) ∧
   (∃ radius : ℝ, 0 < radius ∧ ∀ z : ℂ, ‖z‖ < radius →
-    Summable (fun n : ℕ => (PowerSeries.coeff n f : ℂ) * z ^ n))
+    Summable (fun n : ℕ => ((PowerSeries.coeff n f : ℚ) : ℂ) * z ^ n))
 
 /-- The full diagonal of the expansion at the origin of a rational function over ℚ. -/
 def christolIsRationalDiagonal (f : PowerSeries ℚ) : Prop :=

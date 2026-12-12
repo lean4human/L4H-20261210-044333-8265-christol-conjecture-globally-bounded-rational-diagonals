@@ -32,6 +32,26 @@ $$
 $$
 The number of variables $k$ may depend on $f$.
 
+## Source attribution
+
+Authors: Gilles Christol
+
+Location: Christol (1990), Conjecture 4, p. 55. Restated in Matveeva, arXiv:2511.02121v1, §3, p. 9, Conjecture 3.5. Definitions 1.2 and 1.4–1.5, p. 4, and Definition 3.1, p. 8.
+
+Christol proposed the general implication in 1990. Furstenberg’s theorem (Matveeva, Proposition 3.2) gives a bivariate rational diagonal for every algebraic series over the rationals. For the Motzkin-type family (2.1), Matveeva’s Theorems 2.3 and 3.4 and Corollary 2.5 link global boundedness, equality of the initial values, and algebraicity, giving the diagonal conclusion in that family. Proposition 3.3 establishes global boundedness of rational diagonals.
+
+Previous manuscript commit: `62b4e9fc60c28ce81f8a939d96fb386e99f993a6`
+
+## 中文题面
+
+设 $f(x)=\sum_{n\ge 0}a_n x^n\in\mathbb{Q}[[x]]$ 是 D-有限且全局有界的。是否必存在整数 $k\ge 1$ 和一个有理函数 $R(x_1,\ldots,x_k)$，其系数在 $\mathbb{Q}$ 中，且在原点分母非零，使得 $f(t)=\operatorname{Diag}(R)(t)$？
+
+已知特例。 由 Furstenberg 定理（Matveeva 论文中的命题 3.2），$\mathbb{Q}[[x]]$ 中的代数级数可表示为二元有理函数的对角线。Matveeva 的定理 3.4 处理 Motzkin 型递推
+$$
+(n+2)m_n=(2n+1)m_{n-1}+(3n-3)m_{n-2}\qquad(n\ge 2),
+$$
+其中 $m_0,m_1\in\mathbb{Q}$ 任取。在这一族中，生成级数 $M(x)=\sum_{n\ge 0}m_n x^n$ 全局有界当且仅当 $m_0=m_1$。此时它是代数级数，可表示为二元有理函数的对角线。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
